@@ -1,0 +1,42 @@
+*{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{background:#000;color:#e9e2d0;font:16px "American Typewriter",Georgia,serif;overflow:hidden;touch-action:none;position:fixed;inset:0}
+canvas{display:block}.hide{display:none!important}
+button,input{font:inherit;color:#e9e2d0;background:#2a2119cc;border:2px solid #8a6a3f;border-radius:6px;padding:8px 14px}
+input{width:110px;text-transform:uppercase;user-select:text;-webkit-user-select:text}
+.panel{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:#0a0807e6;overflow:auto;text-align:center}
+h1{font-size:34px;color:#d9a13b;text-shadow:3px 3px #5c1410}h1 small{display:block;font-size:16px;color:#e9e2d0}
+#goal,#inv{position:fixed;left:max(12px,env(safe-area-inset-left));top:8px;max-width:60%;font-size:14px;text-shadow:1px 1px 2px #000}#inv{top:30px;color:#d9a13b}
+#msg{position:fixed;top:56px;width:100%;text-align:center;text-shadow:1px 1px 3px #000}#dot{position:fixed;left:50%;top:50%;translate:-50% -50%}
+#hud button{position:fixed;right:max(14px,env(safe-area-inset-right));min-width:74px;min-height:52px}
+#bPause{top:8px;min-height:36px!important;min-width:44px!important}#bUse{bottom:20px}#bRun{bottom:82px}
+#hud #bBlue{right:120px;bottom:20px;border-color:#39a0ff}#hud #bOrange{right:120px;bottom:82px;border-color:#ff8a1f}
+#stick{position:fixed;left:max(30px,env(safe-area-inset-left));bottom:25px;width:110px;height:110px;border:2px solid #fff4;border-radius:50%}
+#stick i{position:absolute;left:33px;top:33px;width:40px;height:40px;border-radius:50%;background:#fff5}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .8s;z-index:3}
+#cine{position:fixed;inset:0;z-index:4;border-block:34px solid #000}#cine p{position:absolute;bottom:14px;width:100%;text-align:center;font-size:19px;text-shadow:0 0 6px #000}#bSkip{position:absolute;right:20px;top:6px}
+output{font-size:28px;height:34px;letter-spacing:8px}#pad div{display:grid;grid-template-columns:repeat(3,60px);gap:5px}#pad button{padding:5px}
+#rotate{display:none;position:fixed;inset:0;z-index:9;background:#000;place-items:center}
+@media(orientation:portrait){#rotate{display:grid}}
+
+/* PC */
+body.pc #stick,body.pc #bUse,body.pc #bBlue,body.pc #bOrange,body.pc #bRun,body.pc #bPause{display:none!important}
+body.pc #rotate{display:none!important}
+body.pc #dot{pointer-events:none}
+body.pc *{cursor:default}body.pc canvas{cursor:crosshair}
+#pcHint{position:fixed;bottom:10px;left:50%;translate:-50% 0;font-size:13px;color:#e9e2d0cc;text-shadow:1px 1px 3px #000;background:#0008;padding:5px 12px;border-radius:6px;white-space:nowrap;pointer-events:none}
+#pcHint b{color:#d9a13b;font-weight:400}
+#pcClick{display:none;position:fixed;left:50%;top:62%;translate:-50% 0;font-size:20px;text-shadow:1px 1px 4px #000;background:#000a;padding:8px 18px;border-radius:6px;pointer-events:none}
+body.pc #menu button:hover:not(:disabled){border-color:#ff8a1f;cursor:pointer}
+body.pc button{cursor:pointer}
+@media(min-width:1000px){body.pc #goal,body.pc #inv{font-size:17px}body.pc #msg{font-size:20px}}
+
+/* cutscenes: animated letterbox, vignette, title cards */
+#cine{border-block-width:0;transition:border-block-width .8s cubic-bezier(.2,.7,.2,1)}#cine.bars{border-block-width:46px}
+#cine:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 170px 55px #000d;pointer-events:none}
+#cine p{font:italic 21px 'Special Elite',Georgia,serif;letter-spacing:.6px;transition:opacity .5s,transform .5s;bottom:10px;z-index:1}
+#cine p.big{font:46px Bungee,Impact,sans-serif;bottom:36%;letter-spacing:4px;color:#f2d27a;text-shadow:0 0 18px #c0392b,3px 3px #000;animation:bigin 1s ease-out}
+@keyframes bigin{0%{transform:scale(1.5);opacity:0}30%{opacity:1}100%{transform:scale(1)}}
+
+/* cutscene grade + edge blur (lens feel) */
+body.grade canvas{filter:contrast(1.12) saturate(.86)}
+#cine:before{content:"";position:absolute;inset:0;pointer-events:none;-webkit-backdrop-filter:blur(2.5px);backdrop-filter:blur(2.5px);-webkit-mask-image:radial-gradient(ellipse at center,transparent 52%,#000 100%);mask-image:radial-gradient(ellipse at center,transparent 52%,#000 100%)}
