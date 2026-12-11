@@ -7,11 +7,11 @@ if(all){const cut=(n,a,b)=>THREE.AnimationUtils.subclip(all,n,a,b,30);r.animatio
 const night=r.animations.find(a=>a.name==='Armature|ArmatureAction');
 if(night){const slam=night.clone();slam.name='attack';slam.uuid=THREE.MathUtils.generateUUID();night.name='idle';r.animations=[night,slam]}
 if(night){o.scale.setScalar(3.7/945);o.position.y=.07}else if(all){o.scale.setScalar(3.4/297)}else if(own){const b=new THREE.Box3().setFromObject(o),k=3.3*(parent===boss?1:1.05)/(b.max.y-b.min.y||1);o.scale.setScalar(k);o.position.y=-b.min.y*k}else o.scale.setScalar(scale);
-o.traverse(n=>{if(/LOD[12]|Proxy/.test(n.name))n.visible=false;if(n.isMesh){n.frustumCulled=false;n.castShadow=true;if(!own){
+o.traverse(n=>{if((/iPhone|iPad|Android/i.test(navigator.userAgent)?/LOD2|Proxy|bear$/:/LOD[12]|Proxy/).test(n.name))n.visible=false;if(n.isMesh){n.frustumCulled=false;n.castShadow=true;if(!own){
 if(/glow/i.test(n.material.name))n.material=new THREE.MeshBasicMaterial({color:0xff1500,skinning:!!n.isSkinnedMesh});
 else{n.material=n.material.clone();n.material.color.setHex(0x6e5a4c);n.material.roughness=1}}}
 if(!own&&n.isBone){if(/^(upper|lower)arm/i.test(n.name))warped.push([n,1.25]);if(/^head/i.test(n.name))warped.push([n,.75])}});
-parent.add(o);const eyes=new THREE.PointLight(0xff2200,.9,6);eyes.position.set(0,2.4,.8);parent.add(eyes);
+parent.add(o);
 const mixer=new THREE.AnimationMixer(o),clip=(...names)=>{let c;for(const n of names)c=c||THREE.AnimationClip.findByName(r.animations,n);
 const kind=/run/i.test(names[0])?/run/i:/walk/i.test(names[0])?/walk/i:/spell/i.test(names[0])?/attack|spell/i:/idle/i;
 c=c||r.animations.find(x=>kind.test(x.name))||r.animations[0];if(!c)return{play(){},setEffectiveWeight(){}};let q=c;if(own){q=c.clone();q.uuid=THREE.MathUtils.generateUUID();q.name=names[0]}const act=mixer.clipAction(q);if(own)act.timeScale=/run|lunge/i.test(names[0])?2.4:/walk/i.test(names[0])?1.4:/attack|spell/i.test(names[0])?3:.7;if(night&&c.name==='attack')act.timeScale=2.5;if(all)act.timeScale=c.name==='run'?2.2:c.name==='walk'?1.15:1;return act};

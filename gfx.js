@@ -39,6 +39,6 @@ bulbM.color.setHex(World.flicker>0&&Math.random()<.2?0x554433:0xffe2a8)})();
 // 7. Film grain overlay (cheap, animated)
 const g=document.createElement('canvas');g.width=g.height=96;g.id='grain';document.body.append(g);
 const gx=g.getContext('2d'),img=gx.createImageData(96,96);
-setInterval(()=>{if(document.hidden)return;const d=img.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gx.putImageData(img,0,0)},90);
+if(!mobile)setInterval(()=>{if(document.hidden)return;const d=img.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gx.putImageData(img,0,0)},90);
 const st=document.createElement('style');st.textContent='#grain{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:overlay;image-rendering:pixelated}';document.head.append(st);
 })();
