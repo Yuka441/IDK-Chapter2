@@ -1,0 +1,30 @@
+# Copy this file to .github/workflows/ipa.yml in your repository, then run it from the Actions tab.
+name: Build unsigned IPA
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Wrap the web game with Capacitor and build
+        run: |
+          mkdir www
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'www' --exclude 'app-build' ./ www/
+          npm init -y
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/ios@6
+          npx cap init "Toy Factory" com.toyfactory.forgottentoys --web-dir=www
+          npx cap add ios
+          npx cap sync ios
+          PL=ios/App/App/Info.plist
+          /usr/libexec/PlistBuddy -c "Delete :UISupportedInterfaceOrientations" $PL
+          /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations array" $PL
+          /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations:0 string UIInterfaceOrientationLandscapeLeft" $PL
+          /usr/libexec/PlistBuddy -c "Add :UISupportedInterfaceOrientations:1 string UIInterfaceOrientationLandscapeRight" $PL
+          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -qr ToyFactory.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: { name: ToyFactory-ipa, path: ToyFactory.ipa }
