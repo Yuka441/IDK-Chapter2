@@ -1,5 +1,5 @@
 const Menu={light:new THREE.PointLight(0xff3a1a,0,12),jump:6,note:0,
-sync(){let has=false;try{has=!!localStorage.getItem('toyfactory2')}catch(e){}$('bCont').disabled=!has},
+sync(){let has=false;try{has=!!localStorage.getItem('toyfactory')}catch(e){}$('bCont').disabled=!has},
 frame(dt,t){const near=(this.jump-=dt)<0;
 if(this.jump<-.35){this.jump=7+Math.random()*6;World.flicker=.8}
 camera.position.set(20+Math.sin(t*.3)*.25,1.9+Math.sin(t*.7)*.05,50.5);camera.rotation.set(0,Math.sin(t*.2)*.03,0);

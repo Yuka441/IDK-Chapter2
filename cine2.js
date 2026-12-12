@@ -33,7 +33,7 @@ sh(2.4,'RUN!',[[19,.6,24],[16,1.6,24]],[[36,2,24],[24,2.4,24]],75,92,()=>{Epic.f
 ()=>{put(4,24);Monster.chase=true;Monster.lost=0;Monster.goal={x:pos.x,z:pos.z};Monster.path=World.path(p(),pos);end()})};
 Chapter.bossIntro=function(end){Cine.play([
 sh(2.6,'The door is open.',[[20,1.7,19.5],[20,1.7,15],[20,1.7,13]],[[20,3,8],[20,4.5,5]],70,60,()=>{Epic.rise=7;World.flicker=6;Epic.shake=.04}),
-sh(3.5,'THE RATCHET 07',[[15,1.2,11],[18,.8,10.5],[20,.9,10]],[[20,1,3.6],[20,5.5,3.6]],65,50,()=>{Anim.add(3.5,k=>Epic.rise=7*(1-k));Epic.shake=.1;Aud.riser(3,.3);Snd.growl();nar('Sleep tight.',3)}),
+sh(3.5,'THE NIGHT KEEPER',[[15,1.2,11],[18,.8,10.5],[20,.9,10]],[[20,1,3.6],[20,5.5,3.6]],65,50,()=>{Anim.add(3.5,k=>Epic.rise=7*(1-k));Epic.shake=.1;Aud.riser(3,.3);Snd.growl();nar('Sleep tight.',3)}),
 sh(1.8,'',[[20,1.7,13],[20,1.7,12]],[[20,5.8,3.6],[20,6,3.6]],50,35,()=>{Snd.scare();flash('#600',140);Epic.shake=.15})],()=>{Epic.shake=0;Epic.rise=0;end()})};
 Chapter.lift=function(){if(!(S.key&&S.s1&&S.s2&&S.s3))return say('The lift is dead. Find the brass key and power all 3 sockets.');
 mode='cine';$('hud').classList.add('hide');Snd.door();const ding=()=>Aud.t(1760,.6,'sine',.15,0,true);

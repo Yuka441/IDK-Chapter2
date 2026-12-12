@@ -35,11 +35,11 @@ for(const[x,z]of[[20,46],[8,36],[32,36],[20,24],[32,24],[20,8]]){const l=new THR
 this.torch=new THREE.SpotLight(0xfff0d0,1.1,24,.5,.6);this.torch.shadow.mapSize.set(512,512);camera.add(this.torch,this.torch.target);this.torch.target.position.set(0,0,-1);
 const v=[];for(let i=0;i<500;i++)v.push(Math.random()*40,Math.random()*4,Math.random()*52);const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
 this.dust=new THREE.Points(g,new THREE.PointsMaterial({color:0xaa9977,size:.03}));scene.add(this.dust)}};
-const fresh=()=>({card:0,door1:0,note:0,energy:0,power:0,door2:0,fell:0,key:0,b1:0,b2:0,b3:0,s1:0,s2:0,s3:0,lift:0,vhs:0,m1:0,m2:0,m3:0,pack:0,f1:0,f2:0,l1:0,l2:0,l3:0,end:0});
+const fresh=()=>({card:0,door1:0,note:0,energy:0,power:0,door2:0,hg:0,hr:0,fell:0,key:0,b1:0,b2:0,b3:0,s1:0,s2:0,s3:0,lift:0,vhs:0,m1:0,m2:0,m3:0,pack:0,f1:0,f2:0,l1:0,l2:0,l3:0,end:0});
 let S=fresh(),mode='menu',run=false,yaw=0,pitch=0,bob=0,t=0,last=0,msgT,checkpoint={x:20,z:48};const pos={x:20,z:48},keys={},move={x:0,y:0};
 World.build();Monster.build(scene);
 function say(s){$('msg').textContent=s;clearTimeout(msgT);msgT=setTimeout(()=>$('msg').textContent='',3500)}
-function refresh(){$('goal').textContent=!S.pack?'Grab the Spring Arms from the reception pedestal':!S.card?'Find the yellow keycard in the reception shop':!S.door1?'Open the security door':!(S.f1&&S.f2)?'Collect the 2 blue fuses in the far east ('+(S.f1+S.f2)+'/2)':!S.power?'Carry power from the orange battery to the generator':!S.door2&&!(S.m1&&S.m2&&S.m3)?'Win the 3 games in the far east game room ('+(S.m1+S.m2+S.m3)+'/3)':!S.key?'Search the Doll Workshop for the brass key':!(S.s1&&S.s2&&S.s3)?'Charge the 3 sockets in the Power Hall ('+(S.s1+S.s2+S.s3)+'/3)':!S.lift?'Take the service lift in the Control Room':!S.door2?(S.note?'Use the code on the red keypad':'Find the code in the lab, to the east'):!(S.l1&&S.l2&&S.l3)?'Pull the 3 levers ('+(S.l1+S.l2+S.l3)+'/3) and run from the Ratchet':!S.fell?'Lure the Ratchet over the floor panels, then pull the big red lever!':'Activate the core';
+function refresh(){$('goal').textContent=!S.pack?'Grab the Spring Arms from the reception pedestal':!S.card?'Find the yellow keycard in the reception shop':!S.door1?'Open the security door':!(S.f1&&S.f2)?'Collect the 2 blue fuses in the far east ('+(S.f1+S.f2)+'/2)':!S.power?'Carry power from the orange battery to the generator':!S.door2&&!(S.m1&&S.m2&&S.m3)?'Win the 3 games in the far east game room ('+(S.m1+S.m2+S.m3)+'/3)':!S.key?'Search the Doll Workshop for the brass key':!(S.s1&&S.s2&&S.s3)?'Charge the 3 sockets in the Power Hall ('+(S.s1+S.s2+S.s3)+'/3)':!S.lift?'Take the service lift in the Control Room':!S.door2?(S.note?'Use the code on the red keypad':'Find the code in the lab, to the east'):!(S.l1&&S.l2&&S.l3)?'Pull the 3 levers ('+(S.l1+S.l2+S.l3)+'/3) and run from the Night Keeper':!S.fell?'Lure the Night Keeper over the floor panels, then pull the big red lever!':'Activate the core';
 $('inv').textContent='Inventory: '+([S.pack&&'Spring Arms',S.vhs&&'VHS tape',S.card&&'keycard',S.note&&'note 4271',S.energy&&!S.power&&'power'].filter(Boolean).join(', ')||'empty');
 World.items.card.visible=!S.card;[1,2,3].forEach(i=>{const l=World.items['l'+i];if(l)l.rotation.x=S['l'+i]?2.6:0});World.items.gen.material.emissive.setHex(S.power?0x22aa44:0)}
 function setState(n){const old=S;S=n;Anim.door(World.doors['1'],!!S.door1);Anim.door(World.doors['2'],!!S.door2);refresh();
@@ -50,13 +50,13 @@ if(S.l1+S.l2+S.l3>old.l1+old.l2+old.l3)Fight.onLever();
 if(S.key&&!old.key){checkpoint={x:140,z:24};save()}
 if(S.s1&&S.s2&&S.s3&&!(old.s1&&old.s2&&old.s3)){checkpoint={x:176,z:28};save();say('The Power Hall hums. The lift is ready.')}
 if(S.end&&!old.end){mode='cine';show();$('pad').classList.add('hide');Cine.finale(Chapter.end)}}
-function save(){if(!Net.guest)try{localStorage.setItem('toyfactory2',JSON.stringify({S,checkpoint}))}catch(e){}}
+function save(){if(!Net.guest)try{localStorage.setItem('toyfactory',JSON.stringify({S,checkpoint}))}catch(e){}}
 function act(k){if(Net.guest)return Net.send({a:k});if(S[k])return;setState({...S,[k]:1});save();Net.state()}
 const allTargets=()=>({...World.items,door1:World.doors['1']});
 function aim(range){const look=camera.getWorldDirection(new THREE.Vector3()),all=allTargets();let id,best=range;
 for(const k in all){const o=all[k];if(!o.visible||(k==='door1'&&S.door1))continue;const v=o.position.clone().sub(camera.position),d=v.length();
 if(d<best&&v.normalize().dot(look)>.86&&(k==='door1'||World.sight(pos,{x:pos.x+(o.position.x-pos.x)*.8,z:pos.z+(o.position.z-pos.z)*.8}))){best=d;id=k}}return id}
-function use(hand){if(mode!=='play')return;if(hand&&!S.pack)return say('You don’t have the Spring Arms yet');const look=camera.getWorldDirection(new THREE.Vector3());
+function use(hand){if(mode!=='play')return;if(hand&&!S.pack)return say('You don’t have the Spring Arms yet');if(hand==='green')return Hands.stun();if(hand==='red')return Hands.flare();const look=camera.getWorldDirection(new THREE.Vector3());
 const targets=allTargets(),id=aim(hand?14:3.5);if(id==='card'&&!hand)return say(S.pack?'It’s too high. Use the blue hand.':'It’s too high. Find something that can reach it.');if(!hand&&(id==='source'||id==='gen'))hand='orange';if(!hand&&/^[bs][123]$/.test(id))hand='orange';
 if(hand)Anim.hand(camera,hand==='blue'?0x39a0ff:0xff8a1f,id?targets[id].position.clone():camera.position.clone().addScaledVector(look,6),['card','f1','f2'].includes(id)?targets[id]:null);
 if(!id)return say('Nothing in reach. Aim at the object.');
@@ -69,10 +69,11 @@ else if(id==='source'){if(hand!=='orange')return say('Only the orange hand carri
 else if(id==='gen'){if(!(S.f1&&S.f2))say('The generator is missing fuses');else if(hand==='orange'&&S.energy)act('power');else say('The generator needs power from the orange hand')}
 else if(id==='pad'){if(!S.power)return say('Sem eletricidade');if(!S.lift)return say('The keypad is offline. Reach it through the service lift.');if(!(S.m1&&S.m2&&S.m3))return say('Locked: earn the 3 medals in the game room');mode='pad';$('pad').classList.remove('hide');$('pad').firstElementChild.value=''}
 else if(id==='tape'){Snd.growl();say('Tape: "We stitched Patches from what was left of the others..."')}
-else if(id==='core'){if(S.fell)act('end');else say('The Ratchet still guards the core.')}
+else if(id==='core'){if(S.fell)act('end');else say('The Night Keeper still guards the core.')}
 else if(id==='key'){Snd.pick();act('key');say('Brass key collected. The lights flicker...');Chapter.ambush()}
 else if(/^b[123]$/.test(id)){if(hand!=='orange')return say('Only the orange hand can carry power.');Snd.hand();act(id);say('Battery charged. Bring it to socket '+id[1]+'.')}
 else if(/^s[123]$/.test(id)){if(!S['b'+id[1]])say('This socket needs charged battery '+id[1]+'.');else{Snd.pick();act(id);say('Socket powered')}}
+else if(id==='hg'||id==='hr'){Snd.pick();act(id);say(id==='hg'?'Pulse Hand acquired! It stuns monsters. Tap the green button.':'Flare Hand acquired! It lures monsters away. Tap the red button.')}
 else if(id==='lift')Chapter.lift();
 else if(id==='drop')Fight.pull();
 else if(id==='tv')TV.use();
@@ -89,7 +90,7 @@ Object.assign(pos,checkpoint);yaw=pitch=0;refresh();show();$('hud').classList.ad
 function caught(m=Monster.mesh.position){mode='dead';Snd.scare();camera.lookAt(m.x,3,m.z);Horror.scare();Jump.start(m);setTimeout(()=>{if(mode==='dead')$('fade').style.opacity=1},800);
 setTimeout(()=>{if(mode!=='dead')return;Object.assign(pos,checkpoint);Yellow.safe=3;if(Net.guest)Net.send({r:1});else{Monster.vanish();Yellow.reset()}$('fade').style.opacity=0;mode='play';say('Back to the last checkpoint')},2100)}
 let back='menu';$('bPlay').onclick=()=>{Net.close();start(null,true)};
-$('bCont').onclick=()=>{Net.close();let d;try{d=JSON.parse(localStorage.getItem('toyfactory2'))}catch(e){}if(d)start(d);else $('net').textContent='No saved progress yet'};
+$('bCont').onclick=()=>{Net.close();let d;try{d=JSON.parse(localStorage.getItem('toyfactory'))}catch(e){}if(d)start(d);else $('net').textContent='No saved progress yet'};
 $('bSet').onclick=()=>{back='menu';show('settings')};$('bPSet').onclick=()=>{back='pause';show('settings')};$('bCred').onclick=()=>{back='menu';show('credits')};
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>show(back));
 $('bPause').onclick=()=>{mode='pause';show('pause')};$('bRes').onclick=resume;$('bQuit').onclick=toMenu;$('bSkip').onclick=()=>Cine.finish();
@@ -112,7 +113,7 @@ const o=Math.sin(bob);bob+=dt*(fast?13:8);if(o>0&&Math.sin(bob)<=0)Snd.step()}}
 if(mode!=='cine'&&mode!=='dead'&&mode!=='menu'){camera.position.set(pos.x,1.7+Math.sin(bob)*.06,pos.z);camera.rotation.set(pitch,yaw,0)}
 if(mode==='menu')Menu.frame(dt,t);else Menu.light.intensity=0;
 if(S.door1&&mode!=='cine'&&mode!=='menu'){if(!Net.guest)Monster.ai(dt,[...(mode==='dead'?[]:[pos]),...Net.others()]);
-const m=Monster.mesh.position;if(mode==='play'&&Monster.active&&Math.hypot(m.x-pos.x,m.z-pos.z)<1.2)caught()}
+const m=Monster.mesh.position;if(mode==='play'&&Monster.active&&!(Monster.roar>0)&&Math.hypot(m.x-pos.x,m.z-pos.z)<1.2)caught()}
 Monster.animate(t);Yellow.update(dt);Yellow.boss(dt,t);Horror.update(dt,t);V4.update(dt);SFX.update(dt);Epic.update(dt,t);Pack.update(dt,t);Jump.update(dt);Jump.reset();Net.tick(dt);World.flicker-=dt;
 World.lamps.forEach((l,i)=>l.intensity=(World.flicker>0||Monster.chase||i===3)&&Math.random()<.15?.1:.8);
 World.gears.forEach(g=>g.rotation.z+=S.power?dt:0);World.items.core.rotation.y+=dt;World.dust.position.y=Math.sin(t*.3)*.2;

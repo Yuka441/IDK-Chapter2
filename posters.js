@@ -1,7 +1,7 @@
 const Posters={list:[
 {who:()=>Monster.mesh,h:3.4,bg:'#d8a526',ink:'#5a140f',top:'MEET PATCHES!',bottom:'HE LOVES HIDE AND SEEK'},
 {who:()=>Yellow.g,h:2.3,bg:'#1d6f8c',ink:'#fff0c4',top:'BOLT THE ROBOT',bottom:'HE MOVES WHEN YOU LOOK AWAY'},
-{who:()=>boss,h:7.4,bg:'#2a1038',ink:'#ff6a4a',top:'THE RATCHET 07',bottom:'HE NEVER SLEEPS'}],
+{who:()=>boss,h:7.4,bg:'#2a1038',ink:'#ff6a4a',top:'THE NIGHT KEEPER',bottom:'HE NEVER SLEEPS'}],
 draw(p,shot){const c=p.tex.image.getContext('2d');c.fillStyle='#e8dcb8';c.fillRect(0,0,400,520);c.fillStyle=p.bg;c.fillRect(16,16,368,488);
 c.save();c.translate(200,250);c.fillStyle='rgba(255,255,255,.14)';for(let i=0;i<14;i++){c.rotate(Math.PI/7);c.beginPath();c.moveTo(0,0);c.lineTo(300,-34);c.lineTo(300,34);c.fill()}c.restore();
 if(shot){const src=renderer.domElement,w=Math.min(src.width,src.height*.9);c.drawImage(shot,(shot.width-w)/2,0,w,shot.height,20,80,360,370)}

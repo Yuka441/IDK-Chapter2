@@ -47,9 +47,9 @@ lift(){if(!(S.key&&S.s1&&S.s2&&S.s3))return say('The lift is dead. Find the bras
 mode='cine';$('hud').classList.add('hide');Snd.door();Cine.play([[1.6,'Service lift: going up...',()=>$('fade').style.opacity=1],[1.6,'',()=>{Snd.door();Epic.shake=.03}]],()=>{Epic.shake=0;pos.x=20;pos.z=21;yaw=pitch=0;act('lift');resume()})},
 bossIntro(end){Cine.play([
 shot(2.6,'The door is open.',[20,1.7,19.5],[20,1.7,14],[20,3,8],[20,4.5,5],70,60,()=>{World.flicker=6;Epic.shake=.05}),
-shot(3,'THE RATCHET 07',[15,1.2,11],[20,.8,10],[20,5.5,3.6],[20,6.4,3.6],65,45,()=>{Epic.shake=.12;Snd.growl();Snd.slam()}),
+shot(3,'THE NIGHT KEEPER',[15,1.2,11],[20,.8,10],[20,5.5,3.6],[20,6.4,3.6],65,45,()=>{Epic.shake=.12;Snd.growl();Snd.slam()}),
 shot(1.8,'',[20,1.7,13],[20,1.7,12],[20,5.8,3.6],[20,6,3.6],50,35,()=>{Snd.scare();flash('#600',140)})],()=>{Epic.shake=0;end()})},
-end(){mode='cine';try{localStorage.removeItem('toyfactory2');localStorage.setItem('tf_done','1')}catch(e){}
+end(){mode='cine';try{localStorage.removeItem('toyfactory');localStorage.setItem('tf_done','1')}catch(e){}
 const m=Math.floor((performance.now()-CH.t0)/60000),s=Math.floor((performance.now()-CH.t0)/1000)%60,d=document.createElement('div');d.className='panel';d.style.zIndex=8;
 d.innerHTML=`<h1>Chapter 1 complete<small>The Forgotten Toys</small></h1><p>Time ${m}:${String(s).padStart(2,'0')} · Deaths ${CH.deaths}</p><p>Chapter 2 — coming soon</p><button>Back to menu</button>`;
 document.body.append(d);d.lastChild.onclick=()=>{d.remove();toMenu()}}};

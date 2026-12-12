@@ -8,18 +8,18 @@ add(new THREE.CircleGeometry(.065,18),new THREE.MeshBasicMaterial({color}),0,-.0
 h.fingers=[];const finger=(x,z,len,yaw)=>{const base=new THREE.Group();base.position.set(x,0,z);base.rotation.y=yaw;h.add(base);let p=base;const joints=[];
 for(let s=0;s<2;s++){const j=new THREE.Group();j.position.z=s?len:0;p.add(j);add(new THREE.SphereGeometry(.036,8,8),dk,0,0,0,j);
 add(new THREE.CylinderGeometry(.026,.033,len,8),m,0,0,len/2,j).rotation.x=Math.PI/2;joints.push(j);p=j}add(new THREE.SphereGeometry(.03,8,8),m,0,0,len,p);h.fingers.push(joints)};
-for(let i=0;i<3;i++)finger((i-1)*.085,.11,.11,(i-1)*.18);finger(-Math.sign(color===COL.blue?-1:1)*.15,0,.09,color===COL.blue?1:-1);
+for(let i=0;i<3;i++)finger((i-1)*.085,.11,.11,(i-1)*.18);finger(-Math.sign((color===COL.blue||color===COL.green)?-1:1)*.15,0,.09,(color===COL.blue||color===COL.green)?1:-1);
 h.curl=k=>h.fingers.forEach(j=>{j[0].rotation.x=k*.9;j[1].rotation.x=k*1.2});return h}
 function sparks(at,color){const v=[],dir=[];for(let i=0;i<24;i++){v.push(0,0,0);dir.push(new THREE.Vector3().randomDirection().multiplyScalar(.2+Math.random()*.5))}
 const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));
 const p=new THREE.Points(g,new THREE.PointsMaterial({color,size:.07,transparent:true,blending:THREE.AdditiveBlending}));p.position.copy(at);scene.add(p);
 Anim.add(.4,k=>{dir.forEach((d,i)=>g.attributes.position.setXYZ(i,d.x*k,d.y*k-k*k*.3,d.z*k));g.attributes.position.needsUpdate=true;p.material.opacity=1-k},()=>{scene.remove(p);g.dispose()})}
 const busy={};
-Anim.hand=function(cam,color,target,item){const side=color===0x39a0ff?'blue':'orange',s=side==='blue'?-1:1;if(busy[side])return;busy[side]=true;
+Anim.hand=function(cam,color,target,item){const side={[0x39a0ff]:'blue',[0xff8a1f]:'orange',[COL.green]:'green',[COL.red]:'red'}[color],s=(side==='blue'||side==='green')?-1:1;if(busy[side])return;busy[side]=true;
 const tip=gloves[side].children.filter(o=>o.position.z<0);tip.forEach(o=>o.visible=false);Snd.hand();
 const hand=makeHand(COL[side]),cargo=item&&item.clone(),cable=new THREE.Mesh(new THREE.BufferGeometry(),mat(0x222222,{roughness:.5,metalness:.4}));
 scene.add(hand,cable);if(cargo)scene.add(cargo);let hit=false;
-this.add(.8,()=>{const k=Math.min(1,e.t/e.dur),a=cam.localToWorld(new THREE.Vector3(s*.36,-.27,-.7));
+this.add(.8,()=>{const k=Math.min(1,e.t/e.dur),a=cam.localToWorld(new THREE.Vector3(s*(side==='green'||side==='red'?.7:.36),-.27,-.7));
 const out=k<.35?1-Math.pow(1-k/.35,3):k<.55?1:1-Math.pow((k-.55)/.45,2);
 const p=a.clone().lerp(target,out*.97);hand.position.copy(p);hand.lookAt(target);hand.rotateZ(k<.35?s*(1-k/.35)*5:0);
 hand.curl(k<.3?-.25:Math.min(1,(k-.3)*8));
@@ -34,7 +34,7 @@ box(1.1,1,1.1,mat(0x7d1f1a,{roughness:.4}),20,.5,44.5);box(1.3,.1,1.3,mat(0xd3a1
 const bag=World.items.pack=box(.55,.65,.3,mat(0x4a3526,{roughness:.8}),20,1.45,44.5);
 for(const[n,s]of[['blue',-1],['orange',1]]){const h=makeHand(COL[n]);h.position.set(s*.45,.05,.05);h.rotation.x=-Math.PI/2;bag.add(h)}
 const Pack={had:false,update(dt,t){const has=!!S.pack;bag.visible=!has;bag.position.y=1.45+Math.sin(t*2)*.06;bag.rotation.y=Math.sin(t*.8)*.5;
-for(const k in gloves)gloves[k].visible=has&&mode!=='menu';
+for(const k in gloves)gloves[k].visible=has&&mode!=='menu'&&(k==='green'?!!S.hg:k==='red'?!!S.hr:true);
 $('bBlue').style.opacity=$('bOrange').style.opacity=has?1:.3;
 if(has&&!this.had&&mode==='play'){Snd.pick();Snd.door();say('Spring Arms equipped! Try the blue hand.');
 for(const g of Object.values(gloves))Anim.add(1,k=>{g.scale.setScalar(.05+.95*k);g.rotation.z=(1-k)*6})}

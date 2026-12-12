@@ -8,6 +8,8 @@ if(d.p){this.friend={x:d.p[0],z:d.p[1],yaw:d.p[2]};this.mate.visible=true;this.m
 if(d.r&&!this.guest){Monster.vanish();Yellow.reset()}
 if(d.k&&this.guest)Yellow.strike(...d.k);
 if(d.e==='drop'&&!this.guest)Fight.drop();
+if(d.e==='stun'&&!this.guest)Hands.apply(d.w);
+if(d.e==='flare')Hands.place(d.x,d.z,true);
 if(d.B&&this.guest)Fight.recv(d.B);
 if(d.y&&this.guest){Yellow.g.position.set(d.y[0],0,d.y[1]);Yellow.g.rotation.y=d.y[2];Yellow.moving=!!d.y[3]}
 if(d.a&&!this.guest&&d.a in S)act(d.a);

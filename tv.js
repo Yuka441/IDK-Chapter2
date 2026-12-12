@@ -16,7 +16,7 @@ const SCRIPT=[
 ['Patches, our friendliest toy, loves hide and seek. Never run from him. He is faster when you run.',1],
 ['Bolt, our little robot, is shy. Keep your eyes on him, and he will stay perfectly still.',1],
 ['The generator powers the whole production floor. Collect two fuses, then bring it energy with the orange hand.',0],
-['Deep in production sleeps the Ratchet. Pull three levers to weaken him. Then the core is yours.',2],
+['Deep in production sleeps the Night Keeper. Pull three levers to weaken him. Then the core is yours.',2],
 ['Something went wrong with the toys. They learned to remember us. They remember everything.',3],
 ['Please... do not let them out. Come and play with us.',4]];
 const sub=document.createElement('div');sub.style.cssText='position:fixed;left:6%;right:6%;bottom:30px;z-index:4;text-align:center;font-size:19px;text-shadow:0 0 6px #000,0 0 3px #000;display:none';document.body.append(sub);

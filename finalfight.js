@@ -1,4 +1,4 @@
-// ===== Final battle: chase the Ratchet across the floor panels, then pull the big lever to drop him into the void =====
+// ===== Final battle: chase the Night Keeper across the floor panels, then pull the big lever to drop him into the void =====
 const PIT={x0:11,x1:29,z0:6,z1:11},inPit=(x,z)=>x>PIT.x0&&x<PIT.x1&&z>PIT.z0&&z<PIT.z1,ST=['sleep','chase','windup','charge','stun','stagger','fall'];
 World.items.core.position.set(20,2.2,3.1);boss.position.set(20,0,5.6);
 const plateM=mat(0x8d949b,{map:noise,metalness:.6,roughness:.4}),plates=[],glowM=new THREE.MeshBasicMaterial({color:0xff5a10});

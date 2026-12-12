@@ -78,4 +78,4 @@ if(this.finale){boss.visible=true;boss.rotation.x=-this.fall*1.1;boss.position.y
 const s=Math.max(this.shake,this.quake>0&&mode==='play'?this.quake*.3:0);if(s){camera.position.x+=(Math.random()-.5)*s;camera.position.y+=(Math.random()-.5)*s}
 // chuva e só as 6 luzes mais próximas (mais fluidez)
 for(let i=1;i<1800;i+=3){rainPos[i]-=dt*13;if(rainPos[i]<0)rainPos[i]=14}rg.attributes.position.needsUpdate=true;
-lamps.sort((a,b)=>a.position.distanceToSquared(camera.position)-b.position.distanceToSquared(camera.position));}};
+lamps.sort((a,b)=>a.position.distanceToSquared(camera.position)-b.position.distanceToSquared(camera.position)).forEach((l,i)=>l.visible=i<6)}};

@@ -17,7 +17,7 @@ ai(dt,players){if(!this.active){if((this.wait-=dt)<0)this.spawn(36,24);return}
 const p=this.mesh.position;let best=null,d=99;for(const q of players){if(q.z<20||q.z>38)continue;const n=Math.hypot(q.x-p.x,q.z-p.z);if(n<d){d=n;best=q}}
 const seen=best&&d<14&&World.sight(p,best);
 if(seen){if(!this.chase){Snd.scare()}this.chase=true;this.lost=0;this.goal=best}else if(this.chase&&(this.lost+=dt)>5){this.vanish();return}
-if((this.think-=dt)<0){this.think=.5;if(seen)this.goal={x:best.x,z:best.z};else if(!this.path.length)this.goal=World.randomCell();
+if((this.think-=dt)<0){this.think=.5;if(seen)this.goal={x:best.x,z:best.z};else if(Monster.lure&&Monster.lure.t>0)this.goal={x:Monster.lure.x,z:Monster.lure.z};else if(!this.path.length)this.goal=World.randomCell();
 this.path=World.path(p,this.goal)}
 if(this.roar>0){this.roar-=dt;return}
 const n=this.path[0]||(seen&&best);if(!n)return;const dx=n.x-p.x,dz=n.z-p.z,l=Math.hypot(dx,dz);

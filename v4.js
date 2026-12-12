@@ -1,6 +1,6 @@
 const KK='https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Skeletons-1.0/15b62b9bad122f72926c10fb14d622c73819fa54/addons/kaykit_character_pack_skeletons/Characters/gltf/';
 const warped=[];
-function skeleton(name,parent,scale,done){const loader=new THREE.GLTFLoader(),file='monster.glb?v=30';
+function skeleton(name,parent,scale,done){const loader=new THREE.GLTFLoader(),file=name==='Mage'?'boss.glb':'monster.glb';
 const ready=own=>r=>{const o=r.scene;
 const all=r.animations.find(a=>a.name==='allanimations');
 if(all){const cut=(n,a,b)=>THREE.AnimationUtils.subclip(all,n,a,b,30);r.animations=[cut('idle',0,54),cut('walk',132,173),cut('run',132,173),cut('attack',336,396),cut('crouch',255,295),cut('lunge',180,250)]}parent.children.forEach(c=>c.visible=false);
@@ -11,10 +11,10 @@ o.traverse(n=>{if(n.isMesh){n.frustumCulled=false;n.castShadow=true;if(!own){
 if(/glow/i.test(n.material.name))n.material=new THREE.MeshBasicMaterial({color:0xff1500,skinning:!!n.isSkinnedMesh});
 else{n.material=n.material.clone();n.material.color.setHex(0x6e5a4c);n.material.roughness=1}}}
 if(!own&&n.isBone){if(/^(upper|lower)arm/i.test(n.name))warped.push([n,1.25]);if(/^head/i.test(n.name))warped.push([n,.75])}});
-parent.add(o);
+parent.add(o);const eyes=new THREE.PointLight(0xff2200,.9,6);eyes.position.set(0,2.4,.8);parent.add(eyes);
 const mixer=new THREE.AnimationMixer(o),clip=(...names)=>{let c;for(const n of names)c=c||THREE.AnimationClip.findByName(r.animations,n);
 const kind=/run/i.test(names[0])?/run/i:/walk/i.test(names[0])?/walk/i:/spell/i.test(names[0])?/attack|spell/i:/idle/i;
-c=c||r.animations.find(x=>kind.test(x.name))||r.animations[0];if(!c)return{play(){},setEffectiveWeight(){}};let q=c;if(own){q=c.clone();q.uuid=THREE.MathUtils.generateUUID();q.name=names[0]}const act=mixer.clipAction(q);if(own)act.timeScale=/run|lunge/i.test(names[0])?2.4:/walk/i.test(names[0])?1.4:/attack|spell/i.test(names[0])?3:.7;if(night&&c.name==='attack')act.timeScale=2.5;if(all)act.timeScale=c.name==='run'?2.2:c.name==='walk'?1.15:1;return act};
+c=c||r.animations.find(x=>kind.test(x.name))||r.animations[0];if(!c)return{play(){},setEffectiveWeight(){}};const act=mixer.clipAction(c);if(night&&c.name==='attack')act.timeScale=2.5;if(all)act.timeScale=c.name==='run'?2.2:c.name==='walk'?1.15:1;return act};
 done&&done(mixer,clip,o)};
 loader.load(file,ready(true),undefined,()=>loader.load(KK+'Skeleton_'+name+'.glb',ready(false),undefined,()=>say('3D model unavailable: using the backup monster')))}
 let anim=null,bite,walk,run2,foe,king,idle,cast;
