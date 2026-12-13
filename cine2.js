@@ -48,4 +48,4 @@ sh(4,'THE KEEPER FALLS',[[12,5,13],[16,3,12],[20.5,2.4,11]],[[20,5,4],[20,1,3.2]
 sh(4,'The voices were memories of the toy designers.',[[20,3,13],[20,2.2,10]],[[20,2,8]],60,35,()=>{flash('#fff',400);Snd.slam();Epic.shake=0;nar('The voices were memories of the toy designers.',0)},{light:[0xffffff,20,2.6,8,3]}),
 sh(4,'And the message you received was in your own voice.',[[20,1.7,12],[20,1.7,13]],[[20,2,8]],40,55,()=>{Snd.music();nar('And the message you received... was in your own voice.',3)}),
 sh(2,'',[[20,1.7,13],[20,1.7,13]],[[20,2,8],[20,2.8,9]],55,40,()=>{put(20,9);Epic.force='roar';Snd.scare()},{light:[0xff2200,20,2,10,2]}),
-[5,'CHAPTER 1 COMPLETE',()=>{$('fade').style.opacity=1;Aud.boom(.5)}]],end)};
+[5,'CHAPTER 2 COMPLETE',()=>{$('fade').style.opacity=1;Aud.boom(.5)}]],end)};

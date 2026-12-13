@@ -47,4 +47,4 @@ sh(3.5,'The core awakens.',[[20,2,13],[20,2.4,9],[20,2.4,7]],[[20,2.2,3]],70,50,
 sh(3,'Far below, something stops screaming.',[[28,2.5,9.5],[22,2.2,9.5]],[[20,-4,8.5],[20,2,3]],65,55,()=>Snd.slam()),
 sh(4,'The voices were memories of the toy designers.',[[20,2.6,9],[20,2.2,6]],[[20,2.2,3]],60,35,()=>{flash('#fff',400);Epic.shake=0;nar('The voices were memories of the toy designers.',0)},{light:[0xffffff,20,2.6,5,3]}),
 sh(4,'And the message you received was in your own voice.',[[20,1.7,12],[20,1.7,13]],[[20,2.2,3]],40,55,()=>{Snd.music();nar('And the message you received... was in your own voice.',3)}),
-[5,'CHAPTER 1 COMPLETE',()=>{$('fade').style.opacity=1;Aud.boom(.5)}]],end)};
+[5,'CHAPTER 2 COMPLETE',()=>{$('fade').style.opacity=1;Aud.boom(.5)}]],end)};

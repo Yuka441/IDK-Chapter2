@@ -24,7 +24,7 @@ World.torch.intensity=fear>.3&&Math.random()<fear*.2?.15:1.2;
 if(fear>0&&(beat-=dt)<0){beat=1.1-fear*.75;Snd.tone(60,.15,'sine',.5,35);if(d<12)Snd.step()}
 const id=playing&&aim(3.5),far=playing&&!id&&aim(14);
 $('dot').textContent=id?'◉ '+label[id]:far?'○ '+label[far]:'+';$('bUse').style.background=id?'#8a6a3f':'';
-const goal=!S.pack?'pack':!S.card?'card':!S.door1?'door1':!S.f1?'f1':!S.f2?'f2':!S.power?(S.energy?'gen':'source'):!S.door2&&!(S.m1&&S.m2&&S.m3)?(!S.m1?'g1':!S.m2?'g2':'g3'):!S.key?'key':!(S.s1&&S.s2&&S.s3)?(()=>{for(let i=1;i<4;i++){if(S['b'+i]&&!S['s'+i])return 's'+i;if(!S['b'+i])return 'b'+i}})():!S.lift?'lift':!S.door2?(S.note?'pad':'note'):!S.l1?'l1':!S.l2?'l2':!S.l3?'l3':!S.fell?'drop':'core',o=allTargets()[goal].position;
+const goal=(typeof GOAL2==='function'?GOAL2():null)||(!S.pack?'pack':!S.card?'card':!S.door1?'door1':!S.f1?'f1':!S.f2?'f2':!S.power?(S.energy?'gen':'source'):!S.door2&&!(S.m1&&S.m2&&S.m3)?(!S.m1?'g1':!S.m2?'g2':'g3'):!S.key?'key':!(S.s1&&S.s2&&S.s3)?(()=>{for(let i=1;i<4;i++){if(S['b'+i]&&!S['s'+i])return 's'+i;if(!S['b'+i])return 'b'+i}})():!S.lift?'lift':!S.door2?(S.note?'pad':'note'):!S.l1?'l1':!S.l2?'l2':!S.l3?'l3':!S.fell?'drop':'core'),o=allTargets()[goal].position;
 const a=Math.atan2(o.x-pos.x,-(o.z-pos.z))+yaw;arrow.style.transform=`translateX(-50%) rotate(${a}rad)`;arrow.textContent='▲'}};
 // zona secreta e laboratório
 World.items.tape=box(.6,.4,.15,mat(0x111111,{emissive:0x661111}),56,1.4,48);

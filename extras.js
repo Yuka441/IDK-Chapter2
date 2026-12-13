@@ -21,13 +21,13 @@ const ring=new THREE.Mesh(new THREE.RingGeometry(1.8,2.3,24),new THREE.MeshBasic
 ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring);
 // brinquedo amarelo: só se mexe quando ninguém olha
 const Yellow={g:new THREE.Group(),mixer:null,moving:false,safe:0,slam:3,hit:0,
-reset(){this.g.position.set(4,0,24)},
+reset(){this.g.position.set(68,0,24)},
 strike(x,z){ring.position.set(x,.05,z);ring.visible=true;this.hit=1.3;Snd.growl()}};
 const dummy=box(.8,2,.5,mat(0xe8b21e),0,1,0);Yellow.g.add(dummy);scene.add(Yellow.g);Yellow.g.visible=false;Yellow.reset();
 if(THREE.GLTFLoader)new THREE.GLTFLoader().load(CDN+'models/gltf/RobotExpressive/RobotExpressive.glb',r=>{
 Yellow.g.remove(dummy);r.scene.scale.setScalar(.5);r.scene.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});Yellow.g.add(r.scene);
 Yellow.mixer=new THREE.AnimationMixer(r.scene);Yellow.mixer.clipAction(THREE.AnimationClip.findByName(r.animations,'Walking')).play()});
-Yellow.update=function(dt){const on=!!(S.power&&!S.door2&&mode!=='menu'&&mode!=='cine'),p=this.g.position;this.g.visible=on;this.safe-=dt;
+Yellow.update=function(dt){const on=!!((S.power||S.d3)&&!S.door2&&mode!=='menu'&&mode!=='cine'),p=this.g.position;this.g.visible=on;this.safe-=dt;
 if(on&&!Net.guest){const all=[{x:pos.x,z:pos.z,yaw},...Net.others()].filter(q=>q.z>20&&q.z<38);
 const watched=all.some(q=>{const dx=p.x-q.x,dz=p.z-q.z,d=Math.hypot(dx,dz)||1;return(-Math.sin(q.yaw)*dx-Math.cos(q.yaw)*dz)/d>.6&&World.sight(q,p)});
 const aim=all.sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];this.moving=!!aim&&!watched;
