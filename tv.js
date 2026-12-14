@@ -1,7 +1,7 @@
 // ---------- TV antiga + cassete VHS ----------
 const woodTv=T(128,128,c=>{c.fillStyle='#6b4528';c.fillRect(0,0,128,128);for(let y=0;y<128;y+=5){c.fillStyle=`rgba(${R(20,60)},${R(10,30)},0,.25)`;c.fillRect(0,y,128,2)}blotch(c,128,128,10,'0,0,0',.3,30);speck(c,128,128,500,'rgba(0,0,0,A)')});
 const sc=document.createElement('canvas');sc.width=240;sc.height=180;const g=sc.getContext('2d'),screenTex=new THREE.CanvasTexture(sc);
-const tvx=48,tvz=18.55,wood=mat(0xffffff,{map:woodTv,roughness:.7});
+const tvx=220,tvz=18.55,wood=mat(0xffffff,{map:woodTv,roughness:.7});
 box(1.5,.75,1,mat(0x3a2a1c,{map:woodTv}),tvx,.375,tvz+.1);
 const body=World.items.tv=box(1.4,1.05,.95,wood,tvx,1.275,tvz);
 const scr=new THREE.Mesh(new THREE.PlaneGeometry(.88,.68),new THREE.MeshBasicMaterial({map:screenTex}));scr.position.set(-.18,0,.48);body.add(scr);
