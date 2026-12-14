@@ -1,5 +1,5 @@
 // ===== sound v3: room acoustics, per-room ambience, positional monster audio, boss music, danger layer =====
-const Z=()=>pos.z>40?'hall':(S.door2&&pos.z<15)?'arena':pos.x>=204?'control':pos.x>=164?'arena':pos.x>=124?'power':pos.x>=84?'dolls':pos.x>=44?'lab':'corr';
+const Z=()=>pos.z>40?'hall':(S.door2&&pos.z<15)?'arena':pos.x>=188?'control':pos.x>=156?'power':pos.x>=124?'dolls':pos.x>=92?'arcade':(pos.x>=44&&pos.x<70&&pos.z>=18&&pos.z<40)?'lab':'corr';
 const REV={hall:.35,arena:.95,control:.25,power:.75,dolls:.55,arcade:.4,lab:.7,corr:.45};
 const rel=p=>{const dx=p.x-pos.x,dz=p.z-pos.z,d=Math.hypot(dx,dz)||1;return{d,pan:Math.max(-1,Math.min(1,(dx*Math.cos(yaw)-dz*Math.sin(yaw))/d))}};
 Aud.stomp=function(v){const r=rel(Monster.mesh.position);this.t(58,.22,'sine',.5*v,28,true,r.pan);this.n(.18,'lowpass',260,.5*v,60,true,r.pan)};

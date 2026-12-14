@@ -15,7 +15,7 @@ document.addEventListener('pointerlockerror',()=>{});
 // mouse look
 addEventListener('mousemove',e=>{if(!PC.locked||mode!=='play')return;const k=$('sens').value/1000*.5;yaw-=e.movementX*k;pitch=Math.max(-1.45,Math.min(1.45,pitch-e.movementY*k))});
 // click: lock first, then use
-renderer.domElement.addEventListener('mousedown',e=>{if(mode!=='play')return;if(!PC.locked)return PC.lock();if(e.button===0)use();else if(e.button===2)use('blue')});
+renderer.domElement.addEventListener('mousedown',e=>{if(mode!=='play')return;if(!PC.locked)return PC.lock();if(e.button===0)use();else if(e.button===2)HS.fire()});
 addEventListener('contextmenu',e=>e.preventDefault());
 // resume re-locks
 $('bRes').addEventListener('click',()=>setTimeout(()=>PC.lock(),0));

@@ -11,21 +11,7 @@ o.traverse(n=>{if(n.isMesh){n.frustumCulled=false;n.castShadow=true;if(!own){
 if(/glow/i.test(n.material.name))n.material=new THREE.MeshBasicMaterial({color:0xff1500,skinning:!!n.isSkinnedMesh});
 else{n.material=n.material.clone();n.material.color.setHex(0x6e5a4c);n.material.roughness=1}}}
 if(!own&&n.isBone){if(/^(upper|lower)arm/i.test(n.name))warped.push([n,1.25]);if(/^head/i.test(n.name))warped.push([n,.75])}});
-parent.add(o);
-// O modelo atual não contém clips nem esqueleto: animação procedural nas peças.
-if(name==='Warrior'&&!r.animations.length){
-o.userData.proceduralMonster=true;
-o.userData.baseY=o.position.y;
-o.userData.parts=[];
-let partIndex=0;
-o.traverse(n=>{if(n.isMesh){
-n.userData.animIndex=partIndex++;
-n.userData.basePos=n.position.clone();
-n.userData.baseRot=n.rotation.clone();
-o.userData.parts.push(n);
-}});
-}
-const eyes=new THREE.PointLight(0xff2200,.9,6);eyes.position.set(0,2.4,.8);parent.add(eyes);
+parent.add(o);const eyes=new THREE.PointLight(0xff2200,.9,6);eyes.position.set(0,2.4,.8);parent.add(eyes);
 const mixer=new THREE.AnimationMixer(o),clip=(...names)=>{let c;for(const n of names)c=c||THREE.AnimationClip.findByName(r.animations,n);
 const kind=/run/i.test(names[0])?/run/i:/walk/i.test(names[0])?/walk/i:/spell/i.test(names[0])?/attack|spell/i:/idle/i;
 c=c||r.animations.find(x=>kind.test(x.name))||r.animations[0];if(!c)return{play(){},setEffectiveWeight(){}};const act=mixer.clipAction(c);if(night&&c.name==='attack')act.timeScale=2.5;if(all)act.timeScale=c.name==='run'?2.2:c.name==='walk'?1.15:1;return act};
@@ -50,27 +36,8 @@ const palm=new THREE.Mesh(new THREE.CircleGeometry(.045,14),new THREE.MeshBasicM
 for(const[k,x,z]of[['f1',84,20],['f2',84,48]])World.items[k]=box(.4,.8,.4,mat(0x33ddff,{emissive:0x116688}),x,1.4,z);
 for(const[x,z]of[[72,20],[84,34],[72,46]]){const l=new THREE.PointLight(0x8866ff,.8,16);l.position.set(x,3.5,z);scene.add(l)}
 for(let i=0;i<14;i++)box(1,1+Math.random(),1,mat(0x777066,{map:grime}),68+(i%4)*5.3,.6,i<7?18.6:50.4);
-let monsterAnimTime=0;
 const V4={update(dt){const moving=Monster.active;
-monsterAnimTime+=dt;
-if(foe&&foe.userData.proceduralMonster){
-const fast=Monster.chase;
-const rate=fast?8.5:2.8;
-const amount=fast?1:.45;
-foe.position.y=foe.userData.baseY+Math.abs(Math.sin(monsterAnimTime*rate))*(fast?.13:.045);
-foe.rotation.z=Math.sin(monsterAnimTime*(fast?5:1.7))*(fast?.075:.035);
-foe.rotation.x=Math.sin(monsterAnimTime*(fast?4.2:1.3))*(fast?.045:.018);
-for(const part of foe.userData.parts){
-const i=part.userData.animIndex;
-const phase=monsterAnimTime*rate+i*1.71;
-const base=part.userData.baseRot;
-part.rotation.x=base.x+Math.sin(phase)*.045*amount;
-part.rotation.y=base.y+Math.cos(phase*.73)*.035*amount;
-part.rotation.z=base.z+Math.sin(phase*.61)*.055*amount;
-const p=part.userData.basePos;
-part.position.y=p.y+Math.sin(phase*1.2)*.018*amount;
-}
-}
+
 if(king){const hit=Yellow.hit>0;idle.setEffectiveWeight(hit?0:1);cast.setEffectiveWeight(hit?1:0);king.update(dt)}
 if(bite&&face.visible)bite.update(dt);
 for(const[n,k]of warped)n.scale.setScalar(k);

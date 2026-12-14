@@ -1,13 +1,13 @@
 // ===== two more Spring Arms hands: green Pulse Hand (stuns) and red Flare Hand (lures monsters) =====
 Object.assign(COL,{green:0x3ddc5a,red:0xff3a2a});
-for(const[n,s]of[['green',-1],['red',1]]){const g=new THREE.Group(),h=makeHand(COL[n]);h.rotation.y=Math.PI;h.scale.setScalar(.72);h.position.set(0,0,-.1);g.add(h);g.position.set(s*.7,-.3,-.62);g.rotation.set(.15,s*.14,0);g.visible=false;camera.add(g);gloves[n]=g}
+for(const[n,s]of[['green',-1],['red',1]]){const g=new THREE.Group(),h=makeHand(COL[n]);h.rotation.y=Math.PI;h.scale.setScalar(.72);h.position.set(0,0,-.1);g.add(h);g.position.set(s*.36,-.27,-.62);g.rotation.set(.15,s*.14,0);g.visible=false;camera.add(g);gloves[n]=g}
 for(const[id,col,x,z,name]of[['hg',COL.green,148,36,'Pulse Hand'],['hr',COL.red,212,36,'Flare Hand']]){box(.9,.5,.9,mat(0x2a2a2a,{metalness:.6,roughness:.4}),x,.25,z);
 const it=World.items[id]=box(.5,.5,.5,mat(0xffffff),x,1.15,z);it.material=it.material.clone();it.material.visible=false;const h=makeHand(col);h.scale.setScalar(1.7);h.rotation.x=-Math.PI/2.3;it.add(h);label[id]=name;
 const l=new THREE.PointLight(col,.9,8);l.position.set(x,1.9,z);scene.add(l);lamps.push(l)}
 const FL=new THREE.PointLight(0xff5a20,0,16);scene.add(FL);const flareM=new THREE.Mesh(new THREE.SphereGeometry(.14,8,8),new THREE.MeshBasicMaterial({color:0xffb060}));flareM.visible=false;scene.add(flareM);
 const mkBtn=(id,text,color,bottom)=>{const b=document.createElement('button');b.id=id;b.textContent=text;b.className='hide';b.style.cssText=`right:216px;bottom:${bottom}px;border-color:${color};font-size:13px`;$('hud').append(b);return b};
 const bG=mkBtn('bGreen','Pulse hand','#3ddc5a',20),bR=mkBtn('bRedH','Flare hand','#ff3a2a',82);bG.onpointerdown=()=>use('green');bR.onpointerdown=()=>use('red');
-addEventListener('keydown',e=>{if(e.code==='KeyF')use('green');if(e.code==='KeyG')use('red')});
+
 const Hands={cd:{green:0,red:0},ft:0,
 cand(){const look=camera.getWorldDirection(new THREE.Vector3()),L=[];if(Monster.active&&Monster.mesh.visible)L.push(['m',Monster.mesh.position,2]);if(Yellow.g.visible)L.push(['y',Yellow.g.position,1.2]);if(S.door2&&!S.fell&&boss.visible&&Fight.st!=='sleep')L.push(['b',boss.position,3]);
 let best=null,bd=18;for(const[w,p,h]of L){const v=new THREE.Vector3(p.x,h,p.z).sub(camera.position),d=v.length();if(d<bd&&v.normalize().dot(look)>.8&&World.sight(pos,p)){bd=d;best=[w,new THREE.Vector3(p.x,h,p.z)]}}return best},
